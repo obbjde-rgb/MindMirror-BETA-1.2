@@ -29,6 +29,30 @@ const PORT = process.env.PORT
 async function startServer() {
   const app = express();
 
+  app.use((req, res, next) => {
+    const origin = typeof req.headers.origin === 'string' ? req.headers.origin : '';
+    const allowed =
+      !origin ||
+      /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin) ||
+      /^https:\/\/[^/]+\.github\.io$/i.test(origin) ||
+      /^https:\/\/[^/]+\.run\.app$/i.test(origin);
+    if (allowed && origin) {
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Vary', 'Origin');
+      res.setHeader('Access-Control-Allow-Credentials', 'true');
+    }
+    res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,PATCH,DELETE,OPTIONS');
+    res.setHeader(
+      'Access-Control-Allow-Headers',
+      req.headers['access-control-request-headers'] || 'Content-Type, Authorization, X-Requested-With',
+    );
+    if (req.headers['access-control-request-private-network'] === 'true') {
+      res.setHeader('Access-Control-Allow-Private-Network', 'true');
+    }
+    if (req.method === 'OPTIONS') return res.status(204).end();
+    next();
+  });
+
   // Middleware
   app.use(express.json({ limit: '50mb' }));
   app.use(express.urlencoded({ limit: '50mb', extended: true }));
@@ -3306,7 +3330,7 @@ Return STRICT JSON array of surgical fixes (complete, un-truncated code):
     // Vite development middleware with robust try/catch fallback
     try {
       let vite: any = await createViteServer({
-        server: { middlewareMode: true },
+        server: { middlewareMode: true, hmr: { port: 24681 } },
         appType: "spa",
       });
       app.use(vite.middlewares);

@@ -4,6 +4,7 @@
  */
 
 import React, { useState, useEffect, useRef } from 'react';
+import { apiAsset } from './lib/staticBridge';
 import { motion, AnimatePresence } from 'motion/react';
 import { GoogleGenAI, Type } from '@google/genai';
 import { Send, Loader2, Bot, User, Plus, Check, X, Trash2, Sparkles, Maximize2, Minimize2, Volume2, Download, Copy, CheckCheck, SquareSquare, StopCircle, Globe, RefreshCw, ArrowDown, Edit2, Paperclip, FileText, Swords, Play, Sun, Moon, Monitor, Settings, Share2, Eye, EyeOff, Video, Radar, Satellite } from 'lucide-react';
@@ -1441,7 +1442,7 @@ export default function App() {
         greeting: `مرحباً بك، أنا ${trimmed}. يسعدني الحوار معك ومناقشة الرؤى والأفكار سوياً. ما الذي تشود مناقشته؟`,
         suggestions: [`ما هي رؤيتك للوجود والحقيقة؟`, `كيف ترى مستقبل الإنسان والتكنولوجيا؟`, `ما هو أهم موقف فكري تتبناه؟`],
         color: '#38bdf8',
-        avatarUrl: `/api/persona-portrait?name=${encodeURIComponent(trimmed)}`,
+        avatarUrl: apiAsset(`/api/persona-portrait?name=${encodeURIComponent(trimmed)}`),
         voice: 'Puck',
         ttsTone: 'تلقائي'
       };
@@ -1538,7 +1539,7 @@ export default function App() {
           greeting: generatedGreeting,
           suggestions: generatedSuggestions,
           color: randomColor,
-          avatarUrl: `/api/persona-portrait?name=${encodeURIComponent(name)}`,
+          avatarUrl: apiAsset(`/api/persona-portrait?name=${encodeURIComponent(name)}`),
           voice: 'Puck',
           ttsTone: 'تلقائي'
         }
@@ -1557,7 +1558,7 @@ export default function App() {
       if (!cleanK) continue;
       normalizedNew[cleanK] = {
         ...v,
-        avatarUrl: v?.avatarUrl || `/api/persona-portrait?name=${encodeURIComponent(cleanK)}`
+        avatarUrl: v?.avatarUrl || apiAsset(`/api/persona-portrait?name=${encodeURIComponent(cleanK)}`)
       };
     }
     setPersonas(prev => {
@@ -3313,7 +3314,7 @@ ${investigationText}`;
                     prompt: `تحدث معي كعقل ومفكر يمثل ${personaKey}`,
                     quote: `«أنا أفكّر بأسلوب ${personaKey}»`,
                     color: '#00d4ff',
-                    avatarUrl: `/api/persona-portrait?name=${encodeURIComponent(personaKey)}`,
+                    avatarUrl: apiAsset(`/api/persona-portrait?name=${encodeURIComponent(personaKey)}`),
                     icon: 'Brain',
                     voice: 'Kore',
                     ttsTone: 'عميق وفلسفي',
@@ -3902,7 +3903,7 @@ ${investigationText}`;
                     greeting: `أهلاً بك. أنا ${trimmed}، يسعدني الانضمام لهذه الندوة الحوارية والتدقيق في القضايا الجوهرية.`,
                     suggestions: [`ما هي أطروحتك الفلسفية يا ${trimmed}؟`, 'كيف ينطبق فكرك على العصر الرقمي؟', 'ما أهم نصيحة تقدمها للتلاميذ؟'],
                     color: randomColor,
-                    avatarUrl: `/api/persona-portrait?name=${encodeURIComponent(trimmed)}`,
+                    avatarUrl: apiAsset(`/api/persona-portrait?name=${encodeURIComponent(trimmed)}`),
                     voice: 'Puck',
                     ttsTone: 'تلقائي'
                   };

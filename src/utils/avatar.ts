@@ -1,3 +1,5 @@
+import { apiAsset } from '../lib/staticBridge';
+
 const SYSTEM_ROOM_KEYS = new Set(['group_question', 'debate', 'osint_room', 'trend_live']);
 
 const warmedAvatarSet = new Set<string>();
@@ -11,7 +13,7 @@ export const getHologramPortraitUrl = (name: string, customUrl?: string): string
   if (!cleanName || SYSTEM_ROOM_KEYS.has(cleanName)) {
     return getFallbackMonogramSvg(cleanName || '✦');
   }
-  return `/api/persona-portrait?name=${encodeURIComponent(cleanName)}`;
+  return apiAsset(`/api/persona-portrait?name=${encodeURIComponent(cleanName)}`);
 };
 
 export const getFallbackMonogramSvg = (name: string): string => {
@@ -28,14 +30,14 @@ export const getFallbackMonogramSvg = (name: string): string => {
 
 export const getAvatarUrl = (name: string, customUrl?: string) => {
   if (customUrl && !customUrl.startsWith('/portraits/')) return customUrl;
-  if (!name) return '/api/persona-portrait?name=' + encodeURIComponent('سقراط');
+  if (!name) return apiAsset('/api/persona-portrait?name=' + encodeURIComponent('سقراط'));
 
   const trimmed = name.trim();
   if (SYSTEM_ROOM_KEYS.has(trimmed)) {
     return getFallbackMonogramSvg(trimmed);
   }
 
-  return `/api/persona-portrait?name=${encodeURIComponent(trimmed)}`;
+  return apiAsset(`/api/persona-portrait?name=${encodeURIComponent(trimmed)}`);
 };
 
 export const isPersonaAvatarReady = (name: string): boolean => {

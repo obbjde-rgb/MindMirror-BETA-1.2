@@ -4,7 +4,9 @@ import path from 'path';
 import { defineConfig } from 'vite';
 
 export default defineConfig(() => {
+  const isGitHubPages = process.env.GITHUB_PAGES === 'true';
   return {
+    base: isGitHubPages ? '/MindMirror-BETA-1.2/' : '/',
     plugins: [
       react(),
       tailwindcss(),

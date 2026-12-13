@@ -8,6 +8,9 @@ import PWAInstallPage from './components/PWAInstallPage.tsx';
 import './index.css';
 import ErrorBoundary from './components/ErrorBoundary.tsx';
 import { ToastProvider } from './components/Toast';
+import { installStaticBridge } from './lib/staticBridge';
+
+installStaticBridge();
 
 // Global capture for PWA installation event to ensure it's not missed if it fires early
 if (typeof window !== 'undefined') {
@@ -108,7 +111,7 @@ if (typeof window !== 'undefined') {
 if ('serviceWorker' in navigator) {
   const registerSW = async () => {
     try {
-      const registration = await navigator.serviceWorker.register('/sw.js', { scope: '/' });
+      const registration = await navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL });
       if (registration) {
         registration.update().catch(() => {});
 
